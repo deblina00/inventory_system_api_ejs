@@ -1,0 +1,25 @@
+
+<h2>Users</h2>
+<a href="/users/create">Create User</a>
+<table>
+  <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Active</th><th>Actions</th></tr></thead>
+  <tbody>
+    <% users.forEach(u => { %>
+      <tr>
+        <td><%= u.name %></td>
+        <td><%= u.email %></td>
+        <td><%= u.roleName %></td>
+        <td><%= u.active ? 'Yes' : 'No' %></td>
+        <td>
+          <a href="/users/edit/<%= u._id %>">Edit</a>
+          <form method="post" action="/users/toggle/<%= u._id %>" style="display:inline">
+            <button type="submit"><%= u.active ? 'Deactivate' : 'Activate' %></button>
+          </form>
+          <form method="post" action="/users/delete/<%= u._id %>" style="display:inline" onsubmit="return confirm('Delete user?')">
+            <button type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

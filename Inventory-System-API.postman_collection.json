@@ -1,0 +1,350 @@
+{
+  "info": {
+    "name": "Inventory System API Collection",
+    "_postman_id": "190f45f0-8dd1-432a-92e8-c9c32fe8f112",
+    "description": "Postman collection for Inventory Management System with Users, Categories, Subcategories, Products, Auth, Dashboard",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "AUTH",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"superadmin@yopmail.com\",\n  \"password\": \"SuperSecure123!\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:5000/auth/logout",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["auth", "logout"]
+            }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "USERS (Super Admin + Admin Only)",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "http://localhost:5000/users",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"role\": \"Admin\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/users/create",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["users", "create"]
+            }
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated User\",\n  \"role\": \"User\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/users/654321/update",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["users", "654321", "update"]
+            }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "http://localhost:5000/users/654321/delete",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["users", "654321", "delete"]
+            }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "DASHBOARD",
+      "item": [
+        {
+          "name": "Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "http://localhost:5000/dashboard",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["dashboard"]
+            }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "CATEGORIES",
+      "item": [
+        {
+          "name": "Get All Categories",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:5000/categories",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["categories"]
+            }
+          }
+        },
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Electronics\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/categories/create",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["categories", "create"]
+            }
+          }
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Category\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/categories/123/update",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["categories", "123", "update"]
+            }
+          }
+        },
+        {
+          "name": "Delete Category",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "http://localhost:5000/categories/123/delete",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["categories", "123", "delete"]
+            }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "SUBCATEGORIES",
+      "item": [
+        {
+          "name": "Get All Subcategories",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:5000/subcategories",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["subcategories"]
+            }
+          }
+        },
+        {
+          "name": "Create Subcategory",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Smartphones\",\n  \"parent\": \"65bdb9af3f0d1c00123a44f1\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/subcategories/create",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["subcategories", "create"]
+            }
+          }
+        },
+        {
+          "name": "Update Subcategory",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Subcategory\",\n  \"parent\": \"65bdb9af3f0d1c00123a44f1\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/subcategories/123/update",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["subcategories", "123", "update"]
+            }
+          }
+        },
+        {
+          "name": "Delete Subcategory",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "http://localhost:5000/subcategories/123/delete",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["subcategories", "123", "delete"]
+            }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "PRODUCTS",
+      "item": [
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:5000/products",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["products"]
+            }
+          }
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"iPhone 15\",\n  \"category\": \"65bdb9af3f0d1c00123a44f1\",\n  \"subcategory\": \"65bdb9af3f0d1c00123a44f9\",\n  \"price\": 89999\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/products/create",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["products", "create"]
+            }
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Product\",\n  \"price\": 1299\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/products/123/update",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["products", "123", "update"]
+            }
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "http://localhost:5000/products/123/delete",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["products", "123", "delete"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

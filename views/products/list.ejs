@@ -1,0 +1,22 @@
+
+<h2>Products</h2>
+<a href="/products/create">Create Product</a>
+<table>
+  <thead><tr><th>Name</th><th>Category</th><th>Subcategory</th><th>Price</th><th>Actions</th></tr></thead>
+  <tbody>
+    <% products.forEach(p => { %>
+      <tr>
+        <td><%= p.name %></td>
+        <td><%= p.categoryName || 'N/A' %></td>
+        <td><%= p.subcategoryName || 'N/A' %></td>
+        <td><%= p.price.toFixed(2) %></td>
+        <td>
+          <a href="/products/edit/<%= p._id %>">Edit</a>
+          <form method="post" action="/products/delete/<%= p._id %>" style="display:inline" onsubmit="return confirm('Delete product?')">
+            <button type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

@@ -1,0 +1,27 @@
+
+<h2>Categories</h2>
+<a href="/categories/create">Create Category</a>
+<table>
+  <thead><tr><th>Category</th><th>Subcategories</th><th>Actions</th></tr></thead>
+  <tbody>
+    <% categories.forEach(cat => { %>
+      <tr>
+        <td><%= cat.name %></td>
+        <td>
+          <% if (cat.subcategories && cat.subcategories.length) { %>
+            <ul>
+              <% cat.subcategories.forEach(sc => { %>
+                <li><%= sc.name %></li>
+              <% }) %>
+            </ul>
+          <% } else { %>
+            <em>None</em>
+          <% } %>
+        </td>
+        <td>
+          <a href="/categories/edit/<%= cat._id %>">Edit</a>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

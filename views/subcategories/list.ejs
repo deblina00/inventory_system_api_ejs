@@ -1,0 +1,27 @@
+
+<h2>Subcategories</h2>
+<a href="/subcategories/create">Create Subcategory</a>
+<table>
+  <thead>
+    <tr><th>Subcategory</th><th>Parent Category</th><th>Created At</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+  <% if (subcategories && subcategories.length) { %>
+    <% subcategories.forEach(sc => { %>
+      <tr>
+        <td><%= sc.name %></td>
+        <td><%= sc.parentName || 'N/A' %></td>
+        <td><%= new Date(sc.createdAt).toLocaleString() %></td>
+        <td>
+          <a href="/subcategories/edit/<%= sc._id %>">Edit</a>
+          <form method="post" action="/subcategories/delete/<%= sc._id %>" style="display:inline" onsubmit="return confirm('Delete subcategory?');">
+            <button type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  <% } else { %>
+    <tr><td colspan="4"><em>No subcategories found.</em></td></tr>
+  <% } %>
+  </tbody>
+</table>

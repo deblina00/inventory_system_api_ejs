@@ -1,0 +1,42 @@
+
+<h2><%= product ? 'Edit Product' : 'Create Product' %></h2>
+<form method="post" action="<%= product ? '/products/edit/' + product._id : '/products/create' %>">
+  <div><label>Name</label><input name="name" value="<%= product ? product.name : '' %>" required></div>
+  <div>
+    <label>Category</label>
+    <select id="categorySelect" name="category" required>
+      <option value="">-- Select Category --</option>
+      <% categories.forEach(c => { %>
+        <option value="<%= c._id %>" <%= product && product.category && String(product.category) === String(c._id) ? 'selected' : '' %>><%= c.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div>
+    <label>Subcategory</label>
+    <select id="subcategorySelect" name="subcategory" required>
+      <option value="">-- Select Subcategory --</option>
+      <% if (subcategories && subcategories.length) { subcategories.forEach(sc => { %>
+        <option value="<%= sc._id %>" <%= product && product.subcategory && String(product.subcategory) === String(sc._id) ? 'selected' : '' %>><%= sc.name %></option>
+      <% }) } %>
+    </select>
+  </div>
+  <div><label>Price</label><input name="price" type="number" step="0.01" value="<%= product ? product.price : '' %>" required></div>
+  <div><label>Description</label><textarea name="description"><%= product ? product.description : '' %></textarea></div>
+  <button type="submit">Save</button>
+</form>
+
+<script>
+document.getElementById('categorySelect').addEventListener('change', async function() {
+  const catId = this.value;
+  const res = await fetch('/products/subcategories/' + catId);
+  const subs = await res.json();
+  const sel = document.getElementById('subcategorySelect');
+  sel.innerHTML = '<option value="">-- Select Subcategory --</option>';
+  subs.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s._id;
+    opt.text = s.name;
+    sel.appendChild(opt);
+  });
+});
+</script>

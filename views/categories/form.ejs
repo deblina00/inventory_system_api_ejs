@@ -1,0 +1,14 @@
+
+<h2><%= category ? 'Edit' : 'Create' %> Category/Subcategory</h2>
+<form method="post" action="<%= category ? '/categories/edit/' + category._id : '/categories/create' %>">
+  <div><label>Name</label><input name="name" value="<%= category ? category.name : '' %>" required></div>
+  <div><label>Parent Category (leave blank to create root category)</label>
+    <select name="parent">
+      <option value="">-- none --</option>
+      <% parents.forEach(p => { %>
+        <option value="<%= p._id %>" <%= category && category.parent && String(category.parent) === String(p._id) ? 'selected' : '' %>><%= p.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <button type="submit">Save</button>
+</form>

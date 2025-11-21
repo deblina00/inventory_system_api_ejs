@@ -1,0 +1,19 @@
+<header>
+  <nav>
+    <a href="/">Home</a>
+    <% if (currentUser) { %>
+     
+      <a href="/products">Products</a>
+      <a href="/categories">Categories</a>
+      <a href="/subcategories">Subcategories</a>
+
+      <% if (currentUser.role === 'Super Admin' || currentUser.role === 'Admin') { %>
+        <a href="/users">Users</a>
+      <% } %>
+      <span style="float:right">Hello <%= currentUser.name %> (<%= currentUser.role %>) - <a href="/auth/logout">Logout</a></span>
+    <% } else { %>
+      <a href="/auth/login">Login</a>
+    <% } %>
+  </nav>
+  <hr/>
+</header>

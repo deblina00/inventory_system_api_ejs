@@ -1,0 +1,36 @@
+
+<h2>Dashboard</h2>
+<div class="cards">
+  <div class="card">
+    <h3>Total Products</h3>
+    <p><%= totals.products %></p>
+  </div>
+  <div class="card">
+    <h3>Total Categories</h3>
+    <p><%= totals.categories %></p>
+  </div>
+  <div class="card">
+    <h3>Total Subcategories</h3>
+    <p><%= totals.subcategories %></p>
+  </div>
+</div>
+
+<h3>Products per Category</h3>
+<table>
+  <thead><tr><th>Category</th><th>Count</th></tr></thead>
+  <tbody>
+    <% perCategory.forEach(pc => { %>
+      <tr><td><%= pc.categoryName || 'Unassigned' %></td><td><%= pc.count %></td></tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<h3>Products per Subcategory</h3>
+<table>
+  <thead><tr><th>Category</th><th>Subcategory</th><th>Count</th></tr></thead>
+  <tbody>
+    <% perSubcategory.forEach(ps => { %>
+      <tr><td><%= ps.parentCategoryName || 'Unassigned' %></td><td><%= ps.subcategoryName || 'Unassigned' %></td><td><%= ps.count %></td></tr>
+    <% }) %>
+  </tbody>
+</table>

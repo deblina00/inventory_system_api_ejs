@@ -1,0 +1,14 @@
+
+<h2><%= user ? 'Edit User' : 'Create User' %></h2>
+<form method="post" action="<%= user ? '/users/edit/' + user._id : '/users/create' %>">
+  <div><label>Name</label><input name="name" value="<%= user ? user.name : '' %>" required></div>
+  <div><label>Email</label><input name="email" value="<%= user ? user.email : '' %>" type="email" required></div>
+  <div><label>Role</label>
+    <select name="roleId">
+      <% roles.forEach(r => { %>
+        <option value="<%= r._id %>" <%= user && user.role && String(user.role) === String(r._id) ? 'selected' : '' %>><%= r.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <button type="submit">Save</button>
+</form>
